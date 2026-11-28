@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brandilite:audit:v1",
+  "title": "Brandilite local audit evidence v1",
+  "type": "object",
+  "required": ["schema", "toolVersion", "methodVersion", "observedAt", "method", "baseUrl", "synthetic", "pages", "controls", "graph", "evidence", "findings", "coverage", "privacy", "errors", "skipped"],
+  "properties": {
+    "schema": {"const": "brandilite.audit.v1"},
+    "toolVersion": {"type": "string"},
+    "methodVersion": {"type": "string"},
+    "observedAt": {"type": "string", "format": "date-time"},
+    "method": {"enum": ["local_direct_http", "offline_import", "offline_reanalysis"]},
+    "baseUrl": {"type": "string", "format": "uri"},
+    "brand": {"type": "string"},
+    "synthetic": {"type": "boolean"},
+    "pages": {"type": "array", "items": {"$ref": "#/$defs/page"}},
+    "controls": {"type": "array", "items": {"type": "object", "required": ["kind", "url", "status"], "properties": {"kind": {"enum": ["robots", "sitemap"]}, "url": {"type": "string"}, "status": {"type": "integer"}, "text": {"type": "string"}, "locations": {"type": "array", "items": {"type": "string"}}, "rawPath": {"type": "string"}}}},
+    "sitemapUrls": {"type": "array", "items": {"type": "string"}},
+    "graph": {"type": "array", "items": {"type": "object", "required": ["from", "to", "internal", "rel"], "properties": {"from": {"type": "string"}, "to": {"type": "string"}, "internal": {"type": "boolean"}, "rel": {"type": "string"}}}},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "coverage": {"type": "object", "required": ["status", "fetchedPages", "discoveredUrls", "scope", "limitations"], "properties": {
+      "status": {"enum": ["partial", "complete_within_discovered_scope"]},
+      "fetchedPages": {"type": "integer", "minimum": 0}, "attemptedPages": {"type": "integer", "minimum": 0},
+      "discoveredUrls": {"type": "integer", "minimum": 0}, "bytesStored": {"type": "integer", "minimum": 0},
+      "pageLimit": {"type": ["integer", "null"], "minimum": 1, "maximum": 1000},
+      "scope": {"type": "string"}, "limitations": {"type": "array", "items": {"type": "string"}}
+    }},
+    "privacy": {"type": "object", "required": ["operatorRequests", "telemetry", "paidProviders", "storage", "network"], "properties": {
+      "operatorRequests": {"const": 0}, "telemetry": {"const": false}, "paidProviders": {"const": false}, "storage": {"const": "local_only"}, "network": {"type": "boolean"}
+    }},
+    "gsc": {"type": ["object", "null"]},
+    "externalEvidence": {"type": "array", "maxItems": 20, "items": {"$ref": "evidence.schema.json"}},
+    "errors": {"type": "array", "items": {"type": "object", "required": ["url", "error"], "properties": {"url": {"type": "string"}, "error": {"type": "string"}}}},
+    "skipped": {"type": "array", "items": {"type": "object", "required": ["url", "reason"], "properties": {"url": {"type": "string"}, "reason": {"type": "string"}}}}
+  },
+  "$defs": {
+    "page": {"type": "object", "required": ["url", "status", "headers", "rawPath", "sha256", "sourceEvidenceId", "redirects", "parsed"], "properties": {
+      "url": {"type": "string"}, "status": {"type": ["integer", "null"]}, "headers": {"type": "object", "additionalProperties": {"type": "string"}},
+      "rawPath": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "sourceEvidenceId": {"type": "string"}, "redirects": {"type": "array"},
+      "parsed": {"type": "object", "required": ["title", "description", "metaRobots", "canonicals", "h1", "links", "images", "schemas", "hreflang", "text", "wordCount"], "properties": {
+        "title": {"type": "string"}, "description": {"type": "string"}, "metaRobots": {"type": "array"}, "canonicals": {"type": "array", "items": {"type": "string"}},
+        "h1": {"type": "string"}, "links": {"type": "array"}, "images": {"type": "array"}, "schemas": {"type": "array"}, "hreflang": {"type": "array"}, "text": {"type": "string"}, "wordCount": {"type": "integer", "minimum": 0}
+      }}
+    }},
+    "evidence": {"type": "object", "required": ["id", "kind", "url", "value", "observedAt", "method"], "properties": {
+      "id": {"type": "string"}, "kind": {"type": "string"}, "url": {"type": "string"}, "value": {},
+      "observedAt": {"type": "string", "format": "date-time"}, "method": {"type": "string"}, "rawPath": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+    }},
+    "finding": {"type": "object", "required": ["id", "ruleId", "title", "severity", "classification", "url", "evidence", "remedy", "observedAt"], "properties": {
+      "id": {"type": "string"}, "ruleId": {"type": "string"}, "title": {"type": "string"}, "severity": {"enum": ["high", "medium", "low", "info"]},
+      "classification": {"enum": ["observed_defect", "interpretation", "experiment_hypothesis", "unavailable_evidence"]}, "url": {"type": "string"},
+      "evidence": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "remedy": {"type": "string"}, "observedAt": {"type": "string", "format": "date-time"}
+    }}
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Brandilite",
+  "source": "Existing Brandilite evidence-console font assets, combined logo kit and website audit design tokens, selected by Ali on 2026-11-15.",
+  "fonts": {
+    "display": "Perfectly Nostalgic",
+    "body": "Figtree",
+    "evidence": "ui-monospace, Consolas, monospace"
+  },
+  "colors": {
+    "ink": "#111114",
+    "paper": "#F5F1EB",
+    "panel": "#FFFDF9",
+    "muted": "#65645F",
+    "line": "#C9C5BC",
+    "coral": "#FF625C",
+    "violet": "#7157FF",
+    "acid": "#DFFF38",
+    "console": "#17191D"
+  },
+  "publication": "Assets supplied by the Brandilite workspace are used for Ali's requested product and report previews. Confirm the font license permits redistribution in public plugin archives before directory publication; local use/brand ownership is not a third-party font license determination."
+}

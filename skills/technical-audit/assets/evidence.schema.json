@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brandilite:evidence:v1",
+  "title": "Owner-supplied audit and research evidence",
+  "type": "object",
+  "required": [
+    "schema",
+    "kind",
+    "label",
+    "method",
+    "importedAt",
+    "synthetic",
+    "source",
+    "metadata",
+    "rows",
+    "coverage",
+    "privacy"
+  ],
+  "properties": {
+    "schema": { "const": "brandilite.evidence.v1" },
+    "kind": {
+      "enum": ["gsc-ai", "bing-ai", "url-inspection", "lighthouse", "crux", "keyword-research", "backlinks"]
+    },
+    "method": { "const": "owner_supplied_file" },
+    "synthetic": { "type": "boolean" },
+    "source": {
+      "type": "object",
+      "required": ["fileName", "sha256", "bytes"],
+      "properties": {
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "bytes": { "type": "integer", "maximum": 10485760 }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": { "verifiedWithProvider": { "const": false } }
+    },
+    "rows": {
+      "type": "array",
+      "maxItems": 50000,
+      "items": { "type": "object" }
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "status",
+        "inputRows",
+        "importedRows",
+        "rejectedRows",
+        "limitations",
+        "completeProviderCoverage"
+      ],
+      "properties": {
+        "status": { "enum": ["unavailable", "partial", "supplied_rows_only"] },
+        "completeProviderCoverage": { "const": false }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "properties": {
+        "operatorRequests": { "const": 0 },
+        "network": { "const": false },
+        "telemetry": { "const": false },
+        "paidProviders": { "const": false },
+        "storage": { "const": "local_only" }
+      }
+    }
+  }
+}

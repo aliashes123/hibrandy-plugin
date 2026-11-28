@@ -1,0 +1,15 @@
+{
+  "name": "hibrandy",
+  "description": "See how AI assistants mention and cite your brand, then turn the evidence into audits, briefs and reports.",
+  "owner": {
+    "name": "Brandilite",
+    "email": "hello@brandilite.com"
+  },
+  "plugins": [
+    {
+      "name": "hibrandy",
+      "source": "./",
+      "description": "AI visibility and SEO workflows. Audit a site for AI crawler access, schema and technical SEO, research prompts, and draft briefs and reports locally. Read your connected Brandy workspace's saved visibility, citations and competitor evidence."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hibrandy": {
+      "type": "http",
+      "url": "https://hibrandy.com/mcp"
+    }
+  }
+}

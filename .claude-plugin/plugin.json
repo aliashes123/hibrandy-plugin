@@ -1,0 +1,21 @@
+{
+  "name": "hibrandy",
+  "displayName": "Brandy AI Visibility",
+  "version": "0.3.0",
+  "description": "AI visibility and SEO workflows. Audit a site for AI crawler access, schema and technical SEO, research prompts, and draft briefs and reports locally. Read your connected Brandy workspace's saved visibility, citations and competitor evidence.",
+  "author": {
+    "name": "Brandilite",
+    "email": "hello@brandilite.com",
+    "url": "https://hibrandy.com"
+  },
+  "homepage": "https://hibrandy.com",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "ai-visibility",
+    "aeo",
+    "seo",
+    "citations",
+    "audit",
+    "reporting"
+  ]
+}
