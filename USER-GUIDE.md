@@ -22,7 +22,7 @@ Install one plugin for your host. All eleven workflows are discoverable; existin
 
 ### Review saved SEO research from Codex or Claude
 
-With the optional read-only connection enabled, ask “For my workspace, what caused the technical health score to drop?” Brandy can read the latest saved crawl, show its coverage and identify affected URLs. A comparison requires an earlier audit supplied as evidence.
+With the optional connection enabled, ask “For my workspace, what caused the technical health score to drop?” Brandy can read the latest saved crawl, show its coverage and identify affected URLs. A comparison requires an earlier audit supplied as evidence.
 
 For backlink research, try “Which referring domains appear in my saved SEO profile? Show their authority and spam scores where available.” For workbench research, give the original term, for example “Open the saved keyword lookup for gym membership options.” For API experiments, ask “Show my latest model experiments and open the answer with its citations.” Each request reads saved evidence. Running a new lookup or experiment happens in the dashboard.
 
@@ -81,7 +81,7 @@ Normalize a copy of your research export to the documented headers. Use `100-100
 
 ## Optional managed features
 
-The optional MCP connection has one read-only scope, `campaigns:read`. Use it to inspect campaigns, estimates, jobs, evidence and existing reports. Use the signed-in dashboard to create or change a campaign, request collection, import files or generate a new managed report.
+The optional MCP connection is read only by default (`campaigns:read`): use it to inspect campaigns, estimates, jobs, evidence and existing reports. If you tick **Also allow changes** when connecting (`campaigns:write`, owners and admins only), the assistant can also add, pause or resume prompts, add or remove competitors, set the analysis schedule and start an analysis after showing the credits and asking you to agree. Billing, plans, imports and new managed reports stay in the signed-in dashboard.
 
 Open your workspace to review its available features and current usage. Local audit skills run on your computer without an account.
 

@@ -1,6 +1,6 @@
 # Brandy in Claude
 
-The Brandy plugin gives Claude eleven skills. Eight work locally with no account. Three account workflows read a connected Brandy workspace through a read-only connection at `https://hibrandy.com/mcp`. Full, current steps: https://hibrandy.com/docs/assistants
+The Brandy plugin gives Claude eleven skills. Eight work locally with no account. Three account workflows read a connected Brandy workspace through a connection at `https://hibrandy.com/mcp`. Full, current steps: https://hibrandy.com/docs/assistants
 
 ## Install the plugin in Claude Code
 
@@ -22,9 +22,9 @@ claude plugin install hibrandy@hibrandy
 
 Start a fresh session and run `/hibrandy:technical-audit` with a file or two. All eleven skills should appear and nothing should ask you to sign in. The local audit tool needs Python 3.11 or newer; without Python the skills review files you supply.
 
-## Connect your Brandy workspace (read only)
+## Connect your Brandy workspace
 
-The connection grants one permission, `campaigns:read`. Creating prompts, running collection, importing files and generating reports happen in the Brandy dashboard.
+Read only by default (scope `campaigns:read`). On the Brandy approval page you can also tick **Also allow changes** (scope `campaigns:write`, brand owners and admins only). Your assistant can then add, pause or resume prompts, add or remove competitors, set the analysis schedule and start an analysis; before an analysis starts it shows the credits it uses and asks you to agree. Billing, plans and account settings stay in the Brandy dashboard.
 
 **Claude Code**
 

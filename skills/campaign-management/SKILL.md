@@ -11,4 +11,4 @@ Use `list_prompts` to read the saved prompts and topics, paging with `nextOffset
 
 Read current and recent jobs with `list_jobs`. Distinguish completed, partial, pending, uncertain and failed states. An unknown provider outcome must remain unknown. Return a configuration draft or proposed schedule change for the owner to apply in the Brandy dashboard.
 
-The remote connection has read-only permission. The dashboard owns setup, scheduling, manual collection and managed audits. Ordinary free audits run on the user’s host. Never expose credentials, initiate an upgrade or advertise a plan.
+The remote connection is read only unless the user ticked "Also allow changes" when connecting; only then do the write tools (add_prompts, pause_prompts, resume_prompts, add_competitor, remove_competitor, set_analysis_mode, start_analysis) appear. Make a change only when the user asks for it, and before start_analysis show its estimate and get the user's agreement. Otherwise the dashboard owns setup, scheduling, manual collection and managed audits. Ordinary free audits run on the user’s host. Never expose credentials, initiate an upgrade or advertise a plan.
