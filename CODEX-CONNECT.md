@@ -1,6 +1,6 @@
 # Brandy in ChatGPT and Codex
 
-The Brandy plugin gives Codex eleven skills. Eight work locally with no account. Three account workflows read a connected Brandy workspace through a read-only connection at `https://hibrandy.com/mcp`. Full, current steps: https://hibrandy.com/docs/assistants
+The Brandy plugin gives Codex eleven skills. Eight work locally with no account. Three account workflows read a connected Brandy workspace through a connection at `https://hibrandy.com/mcp`. Full, current steps: https://hibrandy.com/docs/assistants
 
 ## Install the plugin in Codex
 
@@ -16,9 +16,9 @@ codex plugin list --marketplace hibrandy --json
 
 The Codex desktop app can also add the local marketplace from its plugin settings. Open a fresh chat and ask: "Use the Brandy technical-audit skill on my supplied HTML, with no account connection." The local audit tool needs Python 3.11 or newer; without Python the skills review files you supply.
 
-## Connect your Brandy workspace (read only)
+## Connect your Brandy workspace
 
-The connection grants one permission, `campaigns:read`. Creating prompts, running collection, importing files and generating reports happen in the Brandy dashboard.
+Read only by default (scope `campaigns:read`). On the Brandy approval page you can also tick **Also allow changes** (scope `campaigns:write`, brand owners and admins only). Your assistant can then add, pause or resume prompts, add or remove competitors, set the analysis schedule and start an analysis; before an analysis starts it shows the credits it uses and asks you to agree. Billing, plans and account settings stay in the Brandy dashboard. To allow changes from Codex, log in with `--scopes "campaigns:read campaigns:write"` and tick the box on the approval page.
 
 **Codex**
 
